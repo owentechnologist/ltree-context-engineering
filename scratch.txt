@@ -1,0 +1,10 @@
+INSERT INTO knowledge_base (id, source_type, path, title, content, is_active, created_at)
+VALUES (
+    gen_random_uuid(), 
+    'doc', 
+    'Manuals.Internal.Auth.MFA', 
+    'Authenticating Users 101',
+    '{"topic": "MFA", "text": "To fix MFA clock skew, ensure NTP is synced."}'::JSONB,
+    't',
+    '2025-11-11 11:12:11.026967'
+);
