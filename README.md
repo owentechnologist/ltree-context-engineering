@@ -54,9 +54,7 @@ python3 bottlewebinterface.py
 ```
 
 
-
-## install and Initialize a cockroach database to act as a vectorDB:
-
+## install and Initialize a cockroach database to act as a multi-mode (including vector) DB:
 
 ** download cockroachdb binary (you can use a single instance for testing) 
 
@@ -92,34 +90,42 @@ This local instance of cockroachDB will run listening on port 26257 (for SQL and
 This local instance will also listen on port 8080 with its web-browser-serving dbconsole UI 
 
 ## From a separate shell you can connect to this instance, create a database and the tables needed to begin:
-## NB: a later section describes connecting to a secure cluster/or instance of crdb 
+### NB: a later section describes connecting to a secure cluster/or instance of crdb 
 
-to execute all the SQL commands needed plus some test queries from the root of this project do:
+## to execute all the DDL commands needed plus some test queries... --> from the root of this project do:
+
 ```
 cockroach sql --insecure -f crdb_setup.sql
 ```
 
-If you wish to execute other sql -- The following command connects using the provided SQL CLI:
+## to load additional rows of data execute the following python script:
+
+```
+python3 random_case_generator.py
+```
+
+## If you wish to execute other sql -- The following command connects using the provided SQL CLI:
 
 ```
 cockroach sql --insecure
 ```
 
 
-If you wish to run in secure mode - check the CockroachLabs documentation to learn how to start the database in secure mode.  To run the program against a secure cockroachdb make sure you edit the sections of code in your private 'connection_stuff.py' file that specify the location of the CERTDIR.
-You then should adjust your working shell and export SECURE_CRDB=true
+### If you wish to run in secure mode - check the CockroachLabs documentation to learn how to start the database in secure mode.  To run the program against a secure cockroachdb make sure you edit the sections of code in your private 'connection_stuff.py' file that specify the location of the CERTDIR.
+
+### You then should adjust your working shell and export SECURE_CRDB=true
 
 ```
 export SECURE_CRDB=true
 ```
 
-## if running the sql client that comes with CRDB in secure mode you would need to be certain to have the necessary certificates stored in a reachable folder and include them in your startup command for the client like this:
+### if running the sql client that comes with CRDB in secure mode you would need to be certain to have the necessary certificates stored in a reachable folder and include them in your startup command for the client like this:
 
 ```
 cockroach sql --certs-dir=/Users/owentaylor/.cockroach-certs --host=localhost --port=   
 ```
 
-## to create the database, and tables in the secure mode you can execute:
+### to create the database, and tables in the secure mode you can execute:
 
 ```
 cockroach sql --certs-dir=/Users/owentaylor/.cockroach-certs --host=localhost --port=26257 -f crdb_setup.sql

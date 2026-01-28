@@ -1,6 +1,5 @@
 import uuid
 import random
-import psycopg
 from datetime import datetime
 from private_stuff import *
 

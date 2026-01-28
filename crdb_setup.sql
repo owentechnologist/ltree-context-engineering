@@ -128,3 +128,13 @@ INSERT INTO case_kb_xref (case_id, kb_id, rel_type)
 SELECT 'e11b494e-f036-4780-a891-2ffe79710a6b', id, 'based_on'
 FROM knowledge_base
 WHERE path IN ('ProductA.Auth.Login', 'ProductA.Auth.Login.MFA');
+
+-- a simple test query:
+WITH lca_path AS (
+    SELECT lca('ProductA.API.Checkout'::LTREE, 'ProductA.API.Dashboard'::LTREE) AS root_path
+)
+SELECT primary_path 
+FROM support_case, lca_path
+WHERE status = 'open' 
+  AND primary_path <@ lca_path.root_path
+LIMIT 10;
