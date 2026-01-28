@@ -8,7 +8,7 @@ STATIC_DIR = os.path.join(os.path.dirname(__file__), 'resources')
 
 # --- Database Wrapper Functions ---
 
-def get_case_with_messages(path_filter='ProductC'):
+def get_case_with_messages(path_filter):
     """Fetch a single open case and its nested messages as JSON."""
     with get_connection() as conn:
         with conn.cursor() as cur:
@@ -112,7 +112,7 @@ def menu():
     <form action="/menu" method="post">
         {prompts}
         <p>User Input (Topic or Path):<br>
-        <input type="text" name="user_input" value="ProductA.UI" style="width:300px;"></p>
+        <input type="text" name="user_input" value="ProductA.UI" style="width:300px;"><input type="text" name="user_input2" value="ProductB" style="width:300px;"></p>
         <input value="Execute Query" type="submit" />
     </form>
     '''
@@ -122,14 +122,14 @@ def menu():
 def do_menu():
     choice = request.forms.get('choice')
     user_input = request.forms.get('user_input')
-    
+    user_input2 = request.forms.get('user_input2')
     result = None
     if choice == "Nested_Case_View":
         result = get_case_with_messages(user_input)
     elif choice == "LCA_Search":
-        result = get_paths_by_lca('ProductA.API.Checkout', user_input)
+        result = get_paths_by_lca(user_input, user_input2)
     elif choice == "Lateral_Pivot_RAG":
-        result = get_pivoted_docs(user_input,user_input)
+        result = get_pivoted_docs(user_input,user_input2)
 
     return f'''
     <h3>Results for {choice}</h3>

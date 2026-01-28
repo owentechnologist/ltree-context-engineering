@@ -125,6 +125,30 @@ cockroach sql --certs-dir=/Users/owentaylor/.cockroach-certs --host=localhost --
 cockroach sql --certs-dir=/Users/owentaylor/.cockroach-certs --host=localhost --port=26257 -f crdb_setup.sql
 ```
 
+## Basic LTREE usage:  How many chlidren:
+```
+select count(*) from support_case where status='open' and primary_path <@ 'ProductA.Auth';
+```
+### results in:
+```
+  count
+---------
+     33
+(1 row)
+```
+
+## Basic LTREE usage:  How many parents:
+```
+select count(*) from support_case where status='open' and primary_path @> 'ProductA.Auth.Login.MFA';
+```
+### results in:
+```
+  count
+---------
+     8
+(1 row)
+```
+
 ## a sample query that showcases the combination of JSON with LTREE as two tables are joined:
 
 ```
@@ -150,7 +174,7 @@ WHERE c.primary_path <@ 'ProductC'
 GROUP BY c.id, c.title, c.primary_path limit 1;
 ```
 
-## above results in:
+### above results in:
 
 ```
 {
@@ -184,7 +208,7 @@ WHERE status = 'open'
 LIMIT 10;
 ```
 
-## results in:
+### results in:
 ```
        primary_path
 --------------------------
@@ -218,7 +242,7 @@ WHERE c.primary_path <@ 'ProductA.UI'
   AND c.status = 'open';
 ```
 
-## results in:
+### results in:
 
 ```
                 case_id                |     case_path     |                doc_id                |      doc_path       | common_root
